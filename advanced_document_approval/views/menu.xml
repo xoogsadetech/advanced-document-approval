@@ -1,0 +1,9 @@
+<odoo>
+    <menuitem id="menu_document_root" name="Documents" sequence="1"/>
+    <record id="action_document_records" model="ir.actions.act_window">
+        <field name="name">Documents</field>
+        <field name="res_model">document.record</field>
+        <field name="view_mode">tree,form,kanban,graph,pivot</field>
+    </record>
+    <menuitem id="menu_document_records" name="Document Records" parent="menu_document_root" action="action_document_records" sequence="1"/>
+</odoo>

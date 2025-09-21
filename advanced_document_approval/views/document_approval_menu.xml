@@ -1,0 +1,5 @@
+<odoo>
+    <menuitem id="menu_document_approval_root" name="Document Approval"/>
+    <menuitem id="menu_document_approval_records" name="Documents"
+              parent="menu_document_approval_root" action="action_document_record"/>
+</odoo>

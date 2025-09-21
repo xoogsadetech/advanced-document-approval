@@ -1,0 +1,46 @@
+<odoo>
+    <record id="view_form_document_record" model="ir.ui.view">
+        <field name="name">document.record.form</field>
+        <field name="model">document.record</field>
+        <field name="arch" type="xml">
+            <form string="Document Record">
+                <header>
+                    <button name="action_submit_for_review" string="Submit for Review" type="object" states="draft"/>
+                    <button name="action_approve" string="Approve" type="object" states="under_review"/>
+                    <button name="action_reject" string="Reject" type="object" states="under_review"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="document_type"/>
+                        <field name="upload_date"/>
+                        <field name="uploaded_by" readonly="1"/>
+                        <field name="department_id"/>
+                        <field name="attachment_ids" widget="many2many_binary"/>
+                        <field name="comments"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_tree_document_record" model="ir.ui.view">
+        <field name="name">document.record.tree</field>
+        <field name="model">document.record</field>
+        <field name="arch" type="xml">
+            <tree string="Documents">
+                <field name="name"/>
+                <field name="document_type"/>
+                <field name="upload_date"/>
+                <field name="state"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="action_document_record" model="ir.actions.act_window">
+        <field name="name">Documents</field>
+        <field name="res_model">document.record</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+</odoo>

@@ -1,0 +1,14 @@
+<odoo>
+    <record id="email_template_document_approval" model="mail.template">
+        <field name="name">Document Approval Notification</field>
+        <field name="model_id" ref="model_document_record"/>
+        <field name="subject">Document Approval Request: ${object.name}</field>
+        <field name="email_from">${(user.email_formatted or '')|safe}</field>
+        <field name="email_to">${','.join([u.email for u in object.approver_line_ids.mapped('user_id') if u.email])}</field>
+        <field name="body_html"><![CDATA[
+            <p>Hello,</p>
+            <p>A document requires your attention: <b>${object.name}</b>.</p>
+            <p>Status: ${object.state}</p>
+        ]]></field>
+    </record>
+</odoo>

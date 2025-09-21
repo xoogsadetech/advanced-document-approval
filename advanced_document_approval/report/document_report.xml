@@ -1,0 +1,11 @@
+<odoo>
+    <report
+        id="report_document_record"
+        model="document.record"
+        string="Document Approval History"
+        report_type="qweb-pdf"
+        name="advanced_document_approval.report_document_record"
+        file="advanced_document_approval.report_document_record"
+        print_report_name="'Document_Approval_' + (object and object.name or 'Document').replace(' ', '_')"
+    />
+</odoo>

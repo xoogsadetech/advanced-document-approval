@@ -1,0 +1,71 @@
+<odoo>
+    <record id="view_document_tree" model="ir.ui.view">
+        <field name="name">document.record.tree</field>
+        <field name="model">document.record</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+                <field name="doc_type"/>
+                <field name="amount_total"/>
+                <field name="state"/>
+                <field name="version"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_document_form" model="ir.ui.view">
+        <field name="name">document.record.form</field>
+        <field name="model">document.record</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_submit_for_approval" type="object" string="Submit for Approval" states="draft"/>
+                    <button name="action_approve" type="object" string="Approve" states="pending"/>
+                    <button name="action_reject" type="object" string="Reject" states="pending"/>
+                    <button class="oe_highlight"
+                            name="%(advanced_document_approval.report_document_record)d"
+                            type="action"
+                            string="Print Approval History"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,pending,approved,rejected"/>
+                </header>
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="approval_mode"/>
+                        <field name="version"/>
+                    </group>
+                    <group string="Linked Records">
+                        <field name="hr_contract_id"/>
+                        <field name="purchase_order_id"/>
+                        <field name="invoice_id"/>
+                        <field name="amount_total" readonly="1"/>
+                        <field name="doc_type" readonly="1"/>
+                    </group>
+                    <group string="Attachment">
+                        <field name="file" filename="filename"/>
+                        <field name="filename"/>
+                        <field name="file_mimetype"/>
+                    </group>
+                    <notebook>
+                        <page string="Approval Workflow">
+                            <field name="approver_line_ids">
+                                <tree editable="bottom">
+                                    <field name="sequence"/>
+                                    <field name="user_id"/>
+                                    <field name="quorum"/>
+                                    <field name="status"/>
+                                    <field name="decision_date" readonly="1"/>
+                                    <field name="note"/>
+                                    <field name="condition"/>
+                                </tree>
+                            </field>
+                        </page>
+                        <page string="Comments &amp; Attachments">
+                            <field name="message_ids" widget="mail_thread"/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+</odoo>

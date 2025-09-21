@@ -1,0 +1,30 @@
+<odoo noupdate="1">
+    <record id="demo_document_001" model="document.record">
+        <field name="name">Demo: Supplier Contract Approval</field>
+        <field name="version">1</field>
+        <field name="approval_mode">parallel</field>
+    </record>
+    <record id="demo_approval_line_001a" model="document.approval.line">
+        <field name="document_id" ref="demo_document_001"/>
+        <field name="sequence">1</field>
+        <field name="user_id" ref="base.user_admin"/>
+        <field name="quorum">2</field>
+        <field name="status">waiting</field>
+        <field name="condition">True</field>
+    </record>
+    <record id="demo_approval_line_001b" model="document.approval.line">
+        <field name="document_id" ref="demo_document_001"/>
+        <field name="sequence">1</field>
+        <field name="user_id" ref="base.user_admin"/>
+        <field name="quorum">2</field>
+        <field name="status">waiting</field>
+        <field name="condition">True</field>
+    </record>
+    <record id="demo_approval_line_002" model="document.approval.line">
+        <field name="document_id" ref="demo_document_001"/>
+        <field name="sequence">2</field>
+        <field name="user_id" ref="base.user_admin"/>
+        <field name="status">waiting</field>
+        <field name="condition">True</field>
+    </record>
+</odoo>

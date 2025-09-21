@@ -1,0 +1,43 @@
+<odoo>
+    <!-- Demo Users -->
+    <record id="user_demo_manager" model="res.users">
+        <field name="name">Demo Manager</field>
+        <field name="login">demo_manager</field>
+        <field name="groups_id" eval="[(4, ref('base.group_user'))]"/>
+    </record>
+    <record id="user_demo_finance" model="res.users">
+        <field name="name">Demo Finance</field>
+        <field name="login">demo_finance</field>
+        <field name="groups_id" eval="[(4, ref('base.group_user'))]"/>
+    </record>
+    <record id="user_demo_hr" model="res.users">
+        <field name="name">Demo HR</field>
+        <field name="login">demo_hr</field>
+        <field name="groups_id" eval="[(4, ref('base.group_user'))]"/>
+    </record>
+
+    <!-- Demo Document -->
+    <record id="document_demo_test" model="document.record">
+        <field name="name">Demo Approval Document</field>
+        <field name="version">1</field>
+    </record>
+
+    <!-- Demo Approval Lines -->
+    <record id="document_demo_line1" model="document.approval.line">
+        <field name="document_id" ref="document_demo_test"/>
+        <field name="sequence">1</field>
+        <field name="user_id" ref="user_demo_manager"/>
+    </record>
+    <record id="document_demo_line2" model="document.approval.line">
+        <field name="document_id" ref="document_demo_test"/>
+        <field name="sequence">2</field>
+        <field name="user_id" ref="user_demo_finance"/>
+        <field name="condition">doc.amount_total &gt; 1000</field>
+    </record>
+    <record id="document_demo_line3" model="document.approval.line">
+        <field name="document_id" ref="document_demo_test"/>
+        <field name="sequence">2</field>
+        <field name="user_id" ref="user_demo_hr"/>
+        <field name="quorum">1</field>
+    </record>
+</odoo>
